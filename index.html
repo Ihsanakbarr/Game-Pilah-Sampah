@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilah Sampah Yuk! 🌿</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- MAIN MENU SCREEN -->
+  <div id="screen-menu" class="screen active">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="menu-ground"></div>
+    <div class="deco-tree tree-left">
+      <div class="leaves2"></div>
+      <div class="leaves"></div>
+      <div class="trunk"></div>
+    </div>
+    <div class="deco-tree tree-right">
+      <div class="leaves2"></div>
+      <div class="leaves"></div>
+      <div class="trunk"></div>
+    </div>
+
+    <div class="menu-title-wrap">
+      <div class="menu-icon">♻️</div>
+      <div class="menu-title">Pilah Sampah Yuk!</div>
+      <div class="menu-subtitle">🌍 Belajar Sambil Bermain · Jaga Bumi Kita!</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-menu btn-start" onclick="startVN()">▶️ Mulai</button>
+      <button class="btn-menu btn-guide" onclick="openGuide()">📖 Panduan</button>
+    </div>
+
+    <button class="music-toggle" id="musicBtn" onclick="toggleMusic()">🎵</button>
+  </div>
+
+
+  <!-- GUIDE MODAL -->
+  <div id="modal-guide">
+    <div class="guide-box">
+      <button class="guide-close" onclick="closeGuide()">✕</button>
+      <div class="guide-title">📖 Cara Bermain</div>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="guide-step-num">1</div>
+          <div class="guide-step-text"><strong>Perhatikan NPC!</strong> Ada orang berjalan membuang sampah sembarangan.</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">2</div>
+          <div class="guide-step-text"><strong>Drag & Drop!</strong> Seret sampah ke tempat yang sesuai.</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">3</div>
+          <div class="guide-step-text"><strong>Pilih tempat yang benar!</strong><br>🟢 Hijau = Organik &nbsp;🟡 Kuning = Anorganik &nbsp;🔴 Merah = B3</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">4</div>
+          <div class="guide-step-text"><strong>Jaga nyawa!</strong> 3 nyawa, salah = berkurang 1.</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">5</div>
+          <div class="guide-step-text"><strong>Raih kemenangan!</strong> 10 sampah benar = menang ⭐⭐⭐!</div>
+        </div>
+      </div>
+      <div class="trash-types">
+        <div class="trash-type-card trash-organic"><span class="ticon">🍂</span><strong>ORGANIK</strong><br>Sampah Hijau</div>
+        <div class="trash-type-card trash-inorganic"><span class="ticon">🧴</span><strong>ANORGANIK</strong><br>Sampah Kuning</div>
+        <div class="trash-type-card trash-b3"><span class="ticon">🔋</span><strong>B3</strong><br>Sampah Merah</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- VISUAL NOVEL SCREEN -->
+  <div id="screen-vn" class="screen">
+    <div class="vn-bg"></div>
+    <div class="city-silhouette" id="citySilhouette"></div>
+
+    <!-- 🆕 COMIC BUBBLE TRASH DISPLAY -->
+    <div id="vnTrashDisplay">
+      <div class="trash-display-grid" id="trashDisplayGrid"></div>
+    </div>
+
+    <div class="vn-character-wrap" id="vnChar">
+     <svg class="character-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- ===== TUTUP KEPALA (lid) ===== -->
+  <!-- gagang tutup -->
+  <rect x="88" y="8" width="24" height="12" rx="6" fill="#8D6E63"/>
+  <!-- tutup utama -->
+  <rect x="52" y="18" width="96" height="16" rx="8" fill="#8D6E63"/>
+  <!-- pinggiran bawah tutup -->
+  <rect x="56" y="30" width="88" height="8" rx="4" fill="#795548"/>
+
+  <!-- ===== KEPALA (kotak tong sampah) ===== -->
+  <rect x="58" y="36" width="84" height="76" rx="14" fill="#FFCC99"/>
+
+  <!-- ===== MATA ===== -->
+  <!-- putih mata kiri -->
+  <ellipse cx="84"  cy="68" rx="12" ry="13" fill="white"/>
+  <!-- putih mata kanan -->
+  <ellipse cx="116" cy="68" rx="12" ry="13" fill="white"/>
+  <!-- iris kiri -->
+  <ellipse cx="84"  cy="70" rx="8"  ry="9"  fill="#1a1a2e"/>
+  <!-- iris kanan -->
+  <ellipse cx="116" cy="70" rx="8"  ry="9"  fill="#1a1a2e"/>
+  <!-- highlight kiri -->
+  <ellipse cx="88"  cy="65" rx="3.5" ry="3.5" fill="white"/>
+  <!-- highlight kanan -->
+  <ellipse cx="120" cy="65" rx="3.5" ry="3.5" fill="white"/>
+
+  <!-- ===== PIPI ===== -->
+  <ellipse cx="68"  cy="82" rx="10" ry="7" fill="#FF9EB5" opacity="0.6"/>
+  <ellipse cx="132" cy="82" rx="10" ry="7" fill="#FF9EB5" opacity="0.6"/>
+
+  <!-- ===== MULUT (senyum lebar) ===== -->
+  <path id="charMouth" d="M82 90 Q100 108 118 90" stroke="#1a1a2e" stroke-width="3" fill="white" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ===== LEHER / SAMBUNGAN ===== -->
+  <rect x="82" y="110" width="36" height="16" rx="8" fill="#FFCC99"/>
+
+  <!-- ===== BADAN (tong sampah hijau) ===== -->
+  <rect x="45" y="124" width="110" height="110" rx="20" fill="#388E3C"/>
+  <!-- garis-garis vertikal tong -->
+  <line x1="72"  y1="130" x2="72"  y2="228" stroke="#2E7D32" stroke-width="3" opacity="0.5"/>
+  <line x1="100" y1="130" x2="100" y2="228" stroke="#2E7D32" stroke-width="3" opacity="0.5"/>
+  <line x1="128" y1="130" x2="128" y2="228" stroke="#2E7D32" stroke-width="3" opacity="0.5"/>
+  <!-- logo daur ulang -->
+  <text x="100" y="188" text-anchor="middle" font-size="28" fill="#2E7D32" opacity="0.7">♻️</text>
+  <!-- kerah / ring atas tong -->
+  <rect x="45" y="122" width="110" height="14" rx="7" fill="#2E7D32"/>
+
+  <!-- ===== LENGAN KIRI ===== -->
+  <rect x="12" y="132" width="36" height="72" rx="18" fill="#FFCC99"/>
+  <!-- tangan kiri (pegang kantong sampah) -->
+  <circle cx="30" cy="210" r="14" fill="#FFCC99"/>
+
+
+  <!-- ===== LENGAN KANAN ===== -->
+  <rect x="152" y="132" width="36" height="72" rx="18" fill="#FFCC99"/>
+  <!-- tangan kanan (pegang kunci) -->
+  <circle cx="170" cy="210" r="14" fill="#FFCC99"/>
+
+
+  <!-- ===== KAKI ===== -->
+  <rect x="72"  y="230" width="28" height="36" rx="12" fill="#FFCC99"/>
+  <rect x="100" y="230" width="28" height="36" rx="12" fill="#FFCC99"/>
+  <!-- sepatu -->
+  <rect x="65"  y="255" width="38" height="16" rx="8" fill="#5C2E00"/>
+  <rect x="97"  y="255" width="38" height="16" rx="8" fill="#5C2E00"/>
+
+</svg>
+      <div class="vn-emotion" id="vnEmotion">😊</div>
+    </div>
+
+    <div class="vn-dialogue">
+      <div class="vn-progress" id="vnProgress">1/8</div>
+      <div class="vn-name-tag">🗑️ Sampah Man</div>
+      <div class="vn-text" id="vnText">...</div>
+      <div class="vn-next-hint" id="vnHint">Ketuk untuk melanjutkan ▼</div>
+    </div>
+  </div>
+
+
+  <!-- GAMEPLAY SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="game-bg"></div>
+    <div class="game-sun"></div>
+    <div class="game-buildings" id="gameBuildings"></div>
+    <div id="gameClouds"></div>
+    <div id="roadLines"></div>
+
+    <div class="game-hud">
+      <div class="hud-lives" id="hudLives"></div>
+      <div class="hud-score" id="hudScore">Skor: 0</div>
+      <div class="hud-progress-wrap">
+        <div class="hud-progress-bar">
+          <div class="hud-progress-fill" id="hudProgressFill" style="width:0%"></div>
+        </div>
+        <div class="hud-progress-text" id="hudProgressText">0/10</div>
+      </div>
+    </div>
+
+    <div class="npc-walker" id="npcWalker">
+      <div id="npcSpeech" class="npc-speech" style="display:none">🚶</div>
+      <svg class="npc-svg" viewBox="0 0 60 100" id="npcSvg">
+
+  <!-- ===== RAMBUT ACAK-ACAKAN ===== -->
+  <path d="M18 18 Q16 8 22 5 Q30 1 38 5 Q44 8 42 18" fill="#5C3A1E"/>
+  <path d="M18 18 Q14 12 17 8" stroke="#5C3A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M42 18 Q46 12 43 8" stroke="#5C3A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M22 5 Q25 0 30 2 Q35 0 38 5" stroke="#5C3A1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- ===== KEPALA ===== -->
+  <ellipse cx="30" cy="20" rx="13" ry="14" fill="#D4956A"/>
+
+  <!-- noda kotor di muka -->
+  <ellipse cx="24" cy="22" rx="3" ry="2" fill="#8B6040" opacity="0.4"/>
+  <ellipse cx="37" cy="18" rx="2" ry="1.5" fill="#8B6040" opacity="0.4"/>
+
+  <!-- ===== ALIS MARAH ===== -->
+  <path d="M22 14 Q26 11 29 13" stroke="#3d1a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M31 13 Q34 11 38 14" stroke="#3d1a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- ===== MATA ===== -->
+  <ellipse cx="26" cy="18" rx="3.5" ry="4" fill="#1a1a2e"/>
+  <ellipse cx="34" cy="18" rx="3.5" ry="4" fill="#1a1a2e"/>
+  <ellipse cx="27" cy="17" rx="1.2" ry="1.2" fill="white"/>
+  <ellipse cx="35" cy="17" rx="1.2" ry="1.2" fill="white"/>
+
+  <!-- ===== JANGGUT / KUMIS ===== -->
+  <ellipse cx="30" cy="28" rx="7" ry="4" fill="#A0785A" opacity="0.45"/>
+
+  <!-- ===== MULUT CEMBERUT ===== -->
+  <path d="M25 27 Q30 24 35 27" stroke="#7a3a20" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+  <!-- ===== HIDUNG ===== -->
+  <ellipse cx="30" cy="23" rx="2.5" ry="1.8" fill="#C07A50" opacity="0.7"/>
+
+  <!-- ===== LEHER ===== -->
+  <rect x="26" y="33" width="8" height="7" rx="3" fill="#D4956A"/>
+
+  <!-- ===== BAJU OVERALL LORENG ===== -->
+  <!-- badan overall -->
+  <rect x="16" y="38" width="28" height="30" rx="6" fill="#7D7A50"/>
+  <!-- noda loreng coklat -->
+  <ellipse cx="22" cy="44" rx="4" ry="3" fill="#5C4020" opacity="0.55"/>
+  <ellipse cx="35" cy="50" rx="3" ry="4" fill="#5C4020" opacity="0.55"/>
+  <ellipse cx="26" cy="58" rx="3" ry="2.5" fill="#5C4020" opacity="0.45"/>
+  <ellipse cx="38" cy="42" rx="2" ry="3" fill="#5C4020" opacity="0.5"/>
+  <!-- tali overall kiri -->
+  <rect x="24" y="36" width="5" height="14" rx="2.5" fill="#6B6840"/>
+  <!-- tali overall kanan -->
+  <rect x="31" y="36" width="5" height="14" rx="2.5" fill="#6B6840"/>
+  <!-- gesper tali -->
+  <rect x="24" y="38" width="5" height="4" rx="1" fill="#aaa"/>
+  <rect x="31" y="38" width="5" height="4" rx="1" fill="#aaa"/>
+  <!-- kantong baju -->
+  <rect x="26" y="52" width="8" height="7" rx="2" fill="#6B6840"/>
+
+  <!-- ===== LENGAN KIRI ===== -->
+  <path d="M16 40 Q8 52 7 65" stroke="#D4956A" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- noda di lengan -->
+  <ellipse cx="11" cy="55" rx="2.5" ry="2" fill="#8B6040" opacity="0.4" transform="rotate(-20,11,55)"/>
+  <!-- tangan kiri (pegang karung) -->
+  <circle cx="7" cy="68" r="5" fill="#D4956A"/>
+
+  <!-- KARUNG -->
+  <ellipse cx="7" cy="80" rx="7" ry="8" fill="#C8A870"/>
+  <path d="M3 72 Q7 68 11 72" stroke="#A08050" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="5" cy="78" rx="2" ry="1.5" fill="#A08050" opacity="0.4"/>
+  <ellipse cx="9" cy="82" rx="1.5" ry="2" fill="#A08050" opacity="0.4"/>
+
+  <!-- ===== LENGAN KANAN ===== -->
+  <path d="M44 40 Q52 52 53 62" stroke="#D4956A" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- tangan kanan -->
+  <circle cx="53" cy="65" r="5" fill="#D4956A"/>
+
+  <!-- ===== CELANA OVERALL BAWAH ===== -->
+  <!-- kaki kiri -->
+  <rect x="18" y="66" width="11" height="24" rx="5" fill="#7D7A50"/>
+  <!-- kaki kanan -->
+  <rect x="31" y="66" width="11" height="24" rx="5" fill="#7D7A50"/>
+  <!-- noda celana -->
+  <ellipse cx="22" cy="74" rx="3" ry="2" fill="#5C4020" opacity="0.5"/>
+  <ellipse cx="36" cy="80" rx="2.5" ry="3" fill="#5C4020" opacity="0.45"/>
+
+  <!-- ===== KAKI TELANJANG ===== -->
+  <ellipse cx="23" cy="91" rx="7" ry="4" fill="#D4956A"/>
+  <ellipse cx="37" cy="91" rx="7" ry="4" fill="#D4956A"/>
+  <!-- jari kaki -->
+  <ellipse cx="18" cy="93" rx="2" ry="1.5" fill="#C07A50"/>
+  <ellipse cx="22" cy="94" rx="2" ry="1.5" fill="#C07A50"/>
+  <ellipse cx="26" cy="93" rx="2" ry="1.5" fill="#C07A50"/>
+  <ellipse cx="32" cy="93" rx="2" ry="1.5" fill="#C07A50"/>
+  <ellipse cx="36" cy="94" rx="2" ry="1.5" fill="#C07A50"/>
+  <ellipse cx="40" cy="93" rx="2" ry="1.5" fill="#C07A50"/>
+
+</svg>
+    </div>
+
+    <div class="bins-area">
+      <div class="trash-bin bin-green" id="bin-organic" data-type="organic" ondragover="onBinDragOver(event)" ondragleave="onBinDragLeave(event)" ondrop="onBinDrop(event)">
+        <div class="bin-label">🟢 Organik</div>
+        <div class="bin-lid"></div>
+        <div class="bin-body"><div class="bin-lines"><div class="bin-line"></div><div class="bin-line"></div><div class="bin-line"></div></div><div class="bin-icon">🌿</div></div>
+      </div>
+      <div class="trash-bin bin-yellow" id="bin-inorganic" data-type="inorganic" ondragover="onBinDragOver(event)" ondragleave="onBinDragLeave(event)" ondrop="onBinDrop(event)">
+        <div class="bin-label">🟡 Anorganik</div>
+        <div class="bin-lid"></div>
+        <div class="bin-body"><div class="bin-lines"><div class="bin-line"></div><div class="bin-line"></div><div class="bin-line"></div></div><div class="bin-icon">♻️</div></div>
+      </div>
+      <div class="trash-bin bin-red" id="bin-b3" data-type="b3" ondragover="onBinDragOver(event)" ondragleave="onBinDragLeave(event)" ondrop="onBinDrop(event)">
+        <div class="bin-label">🔴 B3</div>
+        <div class="bin-lid"></div>
+        <div class="bin-body"><div class="bin-lines"><div class="bin-line"></div><div class="bin-line"></div><div class="bin-line"></div></div><div class="bin-icon">⚠️</div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="screen" style="background:rgba(0,0,0,.7);backdrop-filter:blur(8px);">
+    <div class="result-box" id="resultBox">
+      <span class="result-emoji" id="resultEmoji">🎉</span>
+      <div class="result-title" id="resultTitle">Selamat!</div>
+      <div class="result-msg" id="resultMsg">Kamu berhasil!</div>
+      <div class="stars-row" id="starsRow"></div>
+      <div class="result-score-info" id="resultScore"></div>
+      <div>
+        <button class="btn-result btn-retry" onclick="restartGame()">🔄 Main Lagi</button>
+        <button class="btn-result btn-home"  onclick="goHome()">🏠 Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="feedback-popup" id="feedbackPopup"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
