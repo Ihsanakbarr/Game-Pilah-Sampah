@@ -5,7 +5,7 @@ Game edukasi berbasis web yang mengajarkan anak-anak cara memilah sampah ke dala
 "Pilah Sampah Yuk!" merupakan game edukasi yang bertujuan membantu anak-anak usia 6–7 tahun mengenal kategori sampah melalui media pembelajaran interaktif berbasis web. Pemain akan mengikuti cerita singkat melalui visual novel, kemudian memainkan permainan drag and drop untuk menempatkan sampah ke tempat sampah yang sesuai.
 
 
-## ♻️ Kategori Sampah
+##  Kategori Sampah
 
 ### 🟢 Organik
 - Pisang
@@ -33,7 +33,7 @@ Game edukasi berbasis web yang mengajarkan anak-anak cara memilah sampah ke dala
 
 ---
 
-## 🛠️ Teknologi
+## Tech
 
 - HTML
 - CSS
@@ -43,7 +43,7 @@ Game edukasi berbasis web yang mengajarkan anak-anak cara memilah sampah ke dala
 
 
 
-## 🎮 Cara Bermain
+##  Cara Bermain
 
 1. Klik **Mulai**.
 2. Ikuti cerita pada Visual Novel.
